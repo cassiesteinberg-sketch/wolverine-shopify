@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Wolverine Worldwide — Shopify Agentic + Shop Pay</title>
+<meta name="description" content="A 30-minute conversation about agentic commerce, Shop Pay, and what they could mean for Wolverine's 11 brands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<style>
+  /* Slide-deck enhancements layered on top of existing palette */
+  body { background: var(--paper); }
+
+  /* Section nav (sticky top) */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 246, 236, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topnav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .topnav-brand {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--forest-deep);
+  }
+  .topnav-links {
+    display: flex;
+    gap: 18px;
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+  .topnav-links a {
+    color: var(--ink-2);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .topnav-links a:hover { color: var(--forest); }
+  .topnav-step {
+    font-variant-numeric: tabular-nums;
+    color: var(--tan-deep);
+    margin-right: 4px;
+    font-weight: 600;
+  }
+
+  /* Slide section base */
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 28px;
+    position: relative;
+  }
+  .slide-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .slide-inner.narrow { max-width: 780px; }
+  .slide-num {
+    font-family: "Fraunces", serif;
+    font-size: 14px;
+    color: var(--tan-deep);
+    letter-spacing: 0.04em;
+    margin-bottom: 28px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* Hero slide */
+  .slide.hero {
+    background: var(--forest-deep);
+    color: var(--bone);
+    min-height: 100vh;
+  }
+  .slide.hero .slide-num { color: var(--amber); }
+  .slide.hero h1 {
+    color: var(--bone);
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    line-height: 1.05;
+    font-weight: 500;
+    margin-bottom: 32px;
+  }
+  .slide.hero h1 .accent { color: var(--amber); }
+  .slide.hero .hero-tag {
+    color: var(--bone-2);
+    font-size: 18px;
+    max-width: 640px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .slide.hero .hero-meta {
+    margin-top: 64px;
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .slide.hero .hero-meta div {
+    border-left: 2px solid var(--amber);
+    padding-left: 16px;
+  }
+  .slide.hero .hero-meta strong {
+    display: block;
+    font-family: "Fraunces", serif;
+    font-size: 28px;
+    color: var(--bone);
+    font-weight: 500;
+  }
+  .slide.hero .hero-meta span {
+    color: var(--bone-2);
+    font-size: 13px;
+    opacity: 0.8;
+  }
+
+  /* Dark slide variant */
+  .slide.dark {
+    background: var(--forest-deep);
+    color: var(--bone);
+  }
+  .slide.dark h1, .slide.dark h2, .slide.dark h3 { color: var(--bone); }
+  .slide.dark .slide-num { color: var(--amber); }
+  .slide.dark p { color: var(--bone-2); }
+
+  /* Forest slide variant */
+  .slide.forest {
+    background: var(--forest);
+    color: var(--bone);
+  }
+  .slide.forest h1, .slide.forest h2, .slide.forest h3 { color: var(--bone); }
+  .slide.forest .slide-num { color: var(--amber); }
+  .slide.forest p { color: var(--bone); }
+
+  /* Big numbers display */
+  .bignumbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+    margin-top: 40px;
+  }
+  .bignumbers .bn {
+    border-top: 2px solid var(--amber);
+    padding-top: 20px;
+  }
+  .bignumbers .bn-value {
+    font-family: "Fraunces", serif;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--bone);
+    margin: 0 0 12px;
+  }
+  .bignumbers .bn-label {
+    color: var(--bone-2);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Agenda */
+  .agenda-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 40px;
+  }
+  .agenda-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 120px;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+  }
+  .agenda-row:last-child { border-bottom: 1px solid var(--line); }
+  .agenda-row .num {
+    font-family: "Fraunces", serif;
+    font-size: 32px;
+    color: var(--tan-deep);
+    font-weight: 500;
+  }
+  .agenda-row h3 {
+    font-family: "Fraunces", serif;
+    font-weight: 500;
+    font-size: 22px;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .agenda-row p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 14px;
+  }
+  .agenda-row .timing {
+    text-align: right;
+    color: var(--tan-deep);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Persona moment */
+  .persona-quote {
+    font-family: "Fraunces", serif;
+    font-size: clamp(24px, 3.2vw, 38px);
+    line-height: 1.3;
+    color: var(--bone);
+    margin: 0 0 28px;
+    font-weight: 400;
+    font-style: italic;
+  }
+  .persona-attribution {
+    color: var(--amber);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+    font-weight: 600;
+  }
+  .persona-result {
+    border-top: 1px solid rgba(245, 239, 228, 0.2);
+    padding-top: 24px;
+    color: var(--bone-2);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .persona-result strong { color: var(--amber); font-weight: 600; }
+
+  /* Two-layer architecture */
+  .layers {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+  @media (min-width: 760px) {
+    .layers { grid-template-columns: 1fr 1fr; }
+  }
+  .layer {
+    background: var(--bone);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .layer .layer-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--tan-deep);
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .layer h3 {
+    font-family: "Fraunces", serif;
+    font-weight: 500;
+    font-size: 22px;
+    margin: 0 0 12px;
+  }
+  .layer p { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
+  .layer ul { margin: 12px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
+  .layer ul li { margin-bottom: 6px; }
+  .layer.primary {
+    background: var(--forest-deep);
+    border-color: var(--forest-deep);
+  }
+  .layer.primary .layer-tag { color: var(--amber); }
+  .layer.primary h3 { color: var(--bone); }
+  .layer.primary p, .layer.primary ul { color: var(--bone-2); }
+
+  /* Why-Wolverine cards */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 36px;
+  }
+  @media (min-width: 760px) {
+    .why-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .why-card {
+    background: var(--bone);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .why-card .why-num {
+    font-family: "Fraunces", serif;
+    font-size: 14px;
+    color: var(--tan-deep);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .why-card h3 {
+    font-family: "Fraunces", serif;
+    font-weight: 500;
+    font-size: 19px;
+    margin: 0 0 10px;
+    line-height: 1.25;
+  }
+  .why-card p {
+    color: var(--ink-2);
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .why-card.highlight {
+    background: var(--forest-deep);
+    border-color: var(--forest-deep);
+  }
+  .why-card.highlight .why-num { color: var(--amber); }
+  .why-card.highlight h3 { color: var(--bone); }
+  .why-card.highlight p { color: var(--bone-2); }
+  .why-card.highlight::before {
+    content: "FOR ALEXANDRA";
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--amber);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  /* Discovery questions */
+  .discuss {
+    list-style: none;
+    padding: 0;
+    margin: 36px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .discuss li {
+    background: var(--bone);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 22px;
+    font-family: "Fraunces", serif;
+    font-size: 19px;
+    line-height: 1.35;
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .signoff {
+    margin-top: 56px;
+    font-size: 16px;
+    color: var(--ink-2);
+  }
+  .signoff strong { color: var(--forest-deep); display: block; font-family: "Fraunces", serif; font-size: 22px; margin-bottom: 4px; font-weight: 500; }
+
+  /* Calc tweaks for slide layout */
+  .slide .calc { margin-top: 32px; }
+</style>
+</head>
+<body>
+
+<!-- ── STICKY TOP NAV ── -->
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="topnav-brand">Wolverine × Shopify · 30 min</span>
+    <div class="topnav-links">
+      <a href="#hero"><span class="topnav-step">01</span>Start</a>
+      <a href="#agenda"><span class="topnav-step">02</span>Agenda</a>
+      <a href="#shift"><span class="topnav-step">03</span>The Shift</a>
+      <a href="#sam"><span class="topnav-step">04</span>Sam's Question</a>
+      <a href="#layers"><span class="topnav-step">05</span>Two Layers</a>
+      <a href="#calc"><span class="topnav-step">06</span>The Math</a>
+      <a href="#why"><span class="topnav-step">07</span>Why Wolverine</a>
+      <a href="#how"><span class="topnav-step">08</span>How</a>
+      <a href="#discuss"><span class="topnav-step">09</span>Your Turn</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── 01 · HERO ── -->
+<section id="hero" class="slide hero">
+  <div class="slide-inner">
+    <p class="slide-num">For Alexandra VanEerden · Wolverine Worldwide</p>
+    <h1>True or False: <br>Wolverine's next growth channel <span class="accent">doesn't have a search bar.</span></h1>
+    <p class="hero-tag">You took this meeting on agentic. Let's go there — with numbers, the Wolverine-specific math, and a path that doesn't require leaving SFCC.</p>
+    <div class="hero-meta">
+      <div><strong>30 min</strong><span>Today's conversation</span></div>
+      <div><strong>11 brands</strong><span>Wolverine's portfolio scale</span></div>
+      <div><strong>+13× YoY</strong><span>AI search orders on Shopify, Q1 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 02 · AGENDA ── -->
+<section id="agenda" class="slide">
+  <div class="slide-inner narrow">
+    <p class="slide-num">02 · The next 30 minutes</p>
+    <h2>Three things, then your turn.</h2>
+    <div class="agenda-rows">
+      <div class="agenda-row">
+        <div class="num">01</div>
+        <div>
+          <h3>Why agentic is the next channel — already moving, measurable, real.</h3>
+          <p>Q1 2026 platform data, attribution, and what it means for catalog-driven discovery.</p>
+        </div>
+        <div class="timing">10 min</div>
+      </div>
+      <div class="agenda-row">
+        <div class="num">02</div>
+        <div>
+          <h3>How Shopify is the rails — Catalog above, Shop Pay below.</h3>
+          <p>Two layers, one platform. The architecture that makes agentic checkout actually work.</p>
+        </div>
+        <div class="timing">10 min</div>
+      </div>
+      <div class="agenda-row">
+        <div class="num">03</div>
+        <div>
+          <h3>Your turn — what you'd need to see to greenlight a pilot.</h3>
+          <p>Discovery questions for Wolverine specifically — measurement, attribution, brand sequencing.</p>
+        </div>
+        <div class="timing">10 min</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 03 · THE SHIFT ── -->
+<section id="shift" class="slide dark">
+  <div class="slide-inner">
+    <p class="slide-num">03 · What the data says</p>
+    <h2>Discovery is moving from search engines to AI agents.<br><span style="color: var(--amber)">The Q1 2026 numbers make the pace clear.</span></h2>
+    <div class="bignumbers">
+      <div class="bn">
+        <p class="bn-value">+8×</p>
+        <p class="bn-label">AI traffic on Shopify, year-over-year. Already happening on the platform — not a forecast.</p>
+      </div>
+      <div class="bn">
+        <p class="bn-value">+13×</p>
+        <p class="bn-label">AI search orders, year-over-year. Compounding faster than any new channel since mobile.</p>
+      </div>
+      <div class="bn">
+        <p class="bn-value">2×</p>
+        <p class="bn-label">New buyer conversion from AI search vs. traditional organic. Catalog-powered AI converts twice as well as scraped data.</p>
+      </div>
+      <div class="bn">
+        <p class="bn-value">1B+</p>
+        <p class="bn-label">Products in Shopify Catalog feeding ChatGPT, Copilot, and Google AI surfaces.</p>
+      </div>
+    </div>
+    <p style="margin-top: 48px; color: var(--bone-2); font-size: 14px; opacity: 0.7;">Source: Shopify Q1 2026 earnings call (May 2026). Shopify Upmarket approved-claims registry.</p>
+  </div>
+</section>
+
+<!-- ── 04 · PERSONA MOMENT ── -->
+<section id="sam" class="slide forest">
+  <div class="slide-inner narrow">
+    <p class="slide-num">04 · What it looks like for Wolverine</p>
+    <h2 style="font-size: clamp(1.6rem, 2.8vw, 2rem); margin-bottom: 36px;">Sam, 34. Training for his first Boston-qualifier marathon.</h2>
+    <p class="persona-attribution">7:42 PM — typing into ChatGPT</p>
+    <p class="persona-quote">"Best marathon shoe for a Boston qualifier — 10mm drop, wide toe box, under $200."</p>
+    <div class="persona-result">
+      <p><strong>If Wolverine is on Shopify Catalog:</strong> ChatGPT returns the Saucony Endorphin Pro 4 with real-time pricing, accurate inventory, structured attributes. Sam buys it inside ChatGPT in 12 seconds via Shop Pay. Wolverine never touches a Google ad.</p>
+      <p style="margin-top: 16px;"><strong>If Wolverine isn't:</strong> ChatGPT pulls a scraped product page — 3 months stale, wrong price, no live inventory. Sam buys a competitor's shoe that converted because the catalog was clean.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 05 · TWO LAYERS, ONE PLATFORM ── -->
+<section id="layers" class="slide">
+  <div class="slide-inner">
+    <p class="slide-num">05 · The architecture</p>
+    <h2>Agentic is the channel. Shop Pay is the rail.<br><span style="color: var(--tan-deep);">Two layers. One platform. No SFCC migration.</span></h2>
+    <div class="layers">
+      <div class="layer primary">
+        <p class="layer-tag">Layer 1 · The channel</p>
+        <h3>Agentic Commerce</h3>
+        <p>Shopify Catalog syndicates Wolverine's products into ChatGPT, Microsoft Copilot, Google's AI surfaces, and every future agentic surface — from one system of record.</p>
+        <ul>
+          <li>Catalog-powered AI converts 2× better than scraped data</li>
+          <li>Universal Commerce Protocol (UCP) — Amazon, Meta, Microsoft, Salesforce, Stripe on the Tech Council</li>
+          <li>Agentic Plan: brands on legacy stacks can participate without a Shopify replatform</li>
+          <li>One catalog. Every AI surface. Including the ones that don't exist yet.</li>
+        </ul>
+      </div>
+      <div class="layer">
+        <p class="layer-tag">Layer 2 · The rail</p>
+        <h3>Shop Pay</h3>
+        <p>The highest-converting accelerated checkout on the internet (BCG verified) — and the payment infrastructure that makes agentic checkout actually transact.</p>
+        <ul>
+          <li>Up to <strong>50% better</strong> conversion vs guest checkout</li>
+          <li><strong>$35B GMV</strong> in Q1 2026 alone, +59% YoY (+70% outside US)</li>
+          <li>One integration → 11 brands. No per-brand engineering.</li>
+          <li>Shop Pay buyers spend <strong>17% more</strong> within 12 months</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top: 32px; color: var(--muted); font-size: 14px;">Both ship without leaving SFCC. Shop Pay drops in via Shop Pay Component or Shop Pay Checkout. Agentic plugs into the same Catalog.</p>
+  </div>
+</section>
+
+<!-- ── 06 · THE MATH ── -->
+<section id="calc" class="slide">
+  <div class="slide-inner narrow">
+    <p class="slide-num">06 · Stress-test the math</p>
+    <h2>Order of magnitude across Wolverine's 11 brands.</h2>
+    <p class="muted" style="margin-bottom: 8px;">Drag the sliders. Defaults conservative. The point is the order of magnitude, not a single number.</p>
+
+    <div class="calc">
+      <div class="calc-inputs">
+        <label>
+          <span class="label-row">
+            <span>Combined online GMV across Wolverine brands</span>
+            <output id="gmvOut">$300M</output>
+          </span>
+          <input id="gmv" type="range" min="100" max="1000" step="25" value="300">
+          <small class="hint">Estimated digital business across Merrell, Saucony, Wolverine, Sweaty Betty, CAT, Chaco, Hush Puppies, Stride Rite, HYTEST, Harley-Davidson, Bates.</small>
+        </label>
+
+        <label>
+          <span class="label-row">
+            <span>% of buyers who'd opt into Shop Pay</span>
+            <output id="adoptOut">30%</output>
+          </span>
+          <input id="adopt" type="range" min="5" max="60" step="1" value="30">
+          <small class="hint">In the US, 43% of merchants' customers are already Shop Pay users. Active/outdoor categories typically land in the 25–40% range.</small>
+        </label>
+
+        <label>
+          <span class="label-row">
+            <span>Conversion lift on those sessions</span>
+            <output id="liftOut">12%</output>
+          </span>
+          <input id="lift" type="range" min="3" max="50" step="1" value="12">
+          <small class="hint">10% is the floor vs other accelerated checkouts (BCG). 50% is the ceiling vs guest checkout.</small>
+        </label>
+      </div>
+
+      <div class="calc-output">
+        <p class="calc-label">Estimated incremental annual revenue</p>
+        <p class="calc-value"><span id="resultValue">$10.8M</span></p>
+        <p class="calc-sub">Lift applied to share of GMV from Shop Pay sessions. Doesn't include the 19% AOV uplift Shop Pay orders see, or the Agentic upside on top.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 07 · WHY WOLVERINE ── -->
+<section id="why" class="slide">
+  <div class="slide-inner">
+    <p class="slide-num">07 · Why this fits Wolverine specifically</p>
+    <h2>Four reasons the conversation is worth having.</h2>
+    <div class="why-grid">
+      <article class="why-card highlight">
+        <p class="why-num">01</p>
+        <h3>Catalog becomes your single source of truth for AI attribution.</h3>
+        <p>The hardest problem for an analytics team in 2026 is measuring AI-sourced traffic and revenue when product data lives in 11 different brand stacks. Shopify Catalog gives your team one clean dataset to report against, not 11. Cross-brand attribution becomes possible. AI channel performance becomes measurable.</p>
+      </article>
+      <article class="why-card">
+        <p class="why-num">02</p>
+        <h3>11 brands compound the integration ROI.</h3>
+        <p>The hardest part of any platform conversation is the per-brand engineering tax. Wolverine pays it once with Shopify and gets 11 brands' worth of conversion lift and AI surface coverage. Movado is doing this pattern across seven brands today.</p>
+      </article>
+      <article class="why-card">
+        <p class="why-num">03</p>
+        <h3>Heritage retail is winning right now.</h3>
+        <p>Q1 2026 enterprise signings include Orvis (founded 1856), BevMo, LVMH, Mulberry, Balmain, and Land's End. $100M+ merchants on Shopify have nearly doubled in two years. Wolverine, founded 1883, is the same conversation.</p>
+      </article>
+      <article class="why-card">
+        <p class="why-num">04</p>
+        <h3>The active / outdoor shopper over-indexes on the network.</h3>
+        <p>Saucony's marathoner and Merrell's hiker live in the Shop App — MAU +40% YoY in Q1, unique buyers +50%. Shop Campaigns now reaches them inside ChatGPT, Pinterest, and Microsoft surfaces. That's distribution, not just checkout.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── 08 · HOW (NOT A REPLATFORM) ── -->
+<section id="how" class="slide dark">
+  <div class="slide-inner narrow">
+    <p class="slide-num">08 · What it actually takes</p>
+    <h2>This isn't a replatform conversation.<br><span style="color: var(--amber)">It's two layers on top of your stack.</span></h2>
+    <p style="margin-top: 28px; font-size: 17px; line-height: 1.65;">
+      Shop Pay adds as a payment option alongside Wolverine's existing checkout stack via <strong style="color: var(--bone);">Shop Pay Component or Shop Pay Checkout</strong> — both designed for non-Shopify merchants. The Agentic Plan plugs into the same Catalog and ships across all AI surfaces with one integration.
+    </p>
+    <div class="bignumbers" style="margin-top: 40px;">
+      <div class="bn">
+        <p class="bn-value" style="font-size: clamp(32px, 4vw, 48px);">10 weeks</p>
+        <p class="bn-label">Typical Shop Pay integration from kickoff to go-live.</p>
+      </div>
+      <div class="bn">
+        <p class="bn-value" style="font-size: clamp(32px, 4vw, 48px);">Faster</p>
+        <p class="bn-label">Agentic Plan ships faster than Shop Pay — same Catalog, multiple AI surfaces.</p>
+      </div>
+      <div class="bn">
+        <p class="bn-value" style="font-size: clamp(32px, 4vw, 48px);">Zero</p>
+        <p class="bn-label">SFCC migration required. Both layers coexist with your existing platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 09 · YOUR TURN ── -->
+<section id="discuss" class="slide">
+  <div class="slide-inner narrow">
+    <p class="slide-num">09 · Your turn — what I want to learn from you</p>
+    <h2>Four questions for the next 10 minutes.</h2>
+    <ul class="discuss">
+      <li>How is Wolverine measuring AI-sourced traffic and revenue today, if at all?</li>
+      <li>Where's the worst checkout drop-off across the portfolio? Mobile? International? Brand-by-brand?</li>
+      <li>Which brands share a digital stack today, and which are separate?</li>
+      <li>If you brought a Shop Pay + Agentic recommendation to Matt, what would he need to see to greenlight a pilot?</li>
+    </ul>
+    <p class="signoff">
+      <strong>— Cassie Steinberg</strong>
+      Enterprise Account Executive · Shopify<br>
+      <a href="mailto:cassie.steinberg@shopify.com">cassie.steinberg@shopify.com</a>
+    </p>
+    <p style="margin-top: 48px; font-size: 12px; color: var(--muted);">
+      This page was prepared for Wolverine Worldwide. Numbers and integration timelines are illustrative; specifics will be tailored to Wolverine's actual checkout architecture, brand mix, and traffic. Shop Pay benchmarks reference an external study by BCG (April 2023). All AI commerce, Shop Pay, Catalog, UCP, and TCO statistics sourced from Shopify's Q1 2026 earnings call (May 2026) and the Shopify Upmarket approved-claims registry.
+    </p>
+  </div>
+</section>
+
+<script src="./main.js"></script>
+
+
+</body>
+</html>
